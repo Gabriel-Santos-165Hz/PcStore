@@ -1,0 +1,90 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PC STORE</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+  <header class="topo">
+    <a class="logo" href="#">PC<span>STORE</span></a>
+    <span class="status">LOJA ONLINE</span>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <span class="tag">TECNOLOGIA • HARDWARE • GAMING</span>
+      <h1>Monte seu setup.<br><span>Encontre o melhor.</span></h1>
+      <p>Confira nossa seleção de produtos para seu computador.</p>
+    </section>
+
+    <section class="produtos-section">
+      <div class="section-title">
+        <div>
+          <span class="tag">NOSSA SELEÇÃO</span>
+          <h2>Produtos</h2>
+        </div>
+        <span id="contador">Carregando...</span>
+      </div>
+
+      <div id="produtos" class="produtos">
+        <p>Carregando produtos...</p>
+      </div>
+    </section>
+
+    <section class="admin-area">
+      <details>
+        <summary>Área do administrador</summary>
+
+        <form id="loginForm" class="painel-form">
+          <h3>Entrar como administrador</h3>
+          <label>E-mail</label>
+          <input id="email" type="email" required placeholder="Seu e-mail">
+
+          <label>Senha</label>
+          <input id="senha" type="password" required placeholder="Sua senha">
+
+          <button type="submit">Entrar</button>
+          <p id="loginStatus" class="mensagem"></p>
+        </form>
+
+        <div id="adminPanel" class="painel-form" hidden>
+          <h3>Olá, Lorenzo!</h3>
+          <p>Gerencie os produtos da sua loja.</p>
+
+          <form id="productForm">
+            <input id="productId" type="hidden">
+
+            <label>Nome do produto</label>
+            <input id="nome" required maxlength="120" placeholder="Ex.: Mouse Gamer">
+
+            <label>Preço (opcional)</label>
+            <input id="preco" type="text" inputmode="decimal" placeholder="Ex.: 149,90">
+
+            <label>Link de compra</label>
+            <input id="link" type="url" required placeholder="https://...">
+
+            <label>URL da imagem</label>
+            <input id="imagem" type="url" placeholder="https://...">
+
+            <button type="submit" id="salvarProduto">Cadastrar produto</button>
+            <button type="button" id="cancelarEdicao" class="secundario" hidden>Cancelar edição</button>
+            <p id="productStatus" class="mensagem"></p>
+          </form>
+
+          <button id="sair" class="secundario">Sair da conta</button>
+        </div>
+      </details>
+    </section>
+  </main>
+
+  <footer>
+    <p>PC STORE © 2026 — Todos os direitos reservados.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
